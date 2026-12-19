@@ -159,21 +159,20 @@ if(list.every(m=>m.score===0))list=list.slice(0,3);
 $("selectedContractLabel").textContent=$("contractType").selectedOptions[0].textContent;
 function modelCard(m, label){
  const priceDetails=`<div class="price-details hidden"><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}</div>`;
- return `<article class="result-card"><div class="rank">${label}</div><div class="model">${m.name}</div><div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p><button type="button" class="secondary price-toggle" aria-expanded="false">参考価格はコチラ</button>${priceDetails}</article>`;
+ return `<article class="result-card"><div class="rank">${label}</div><div class="model">${m.name}</div><div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p><button type="button" class="secondary price-toggle" aria-expanded="false" onclick="togglePrice(this)">参考価格はコチラ</button>${priceDetails}</article>`;
 }
 $("ranking").innerHTML=list.slice(0,3).map((m,i)=>modelCard(m,`おすすめ候補 ${i+1}位`)).join("");
 $("all").innerHTML="<h3>その他の候補</h3>"+list.slice(3).map(m=>modelCard(m,"候補機種")).join("");
 $("all").classList.add("hidden");$("showall").textContent="候補一覧を表示";show("results");
 }
-document.addEventListener("click",e=>{
- const btn=e.target.closest(".price-toggle");
- if(!btn)return;
+function togglePrice(btn){
  const details=btn.nextElementSibling;
+ if(!details || !details.classList.contains("price-details")) return;
  const opened=!details.classList.contains("hidden");
  details.classList.toggle("hidden",opened);
  btn.textContent=opened?"参考価格はコチラ":"参考価格を閉じる";
  btn.setAttribute("aria-expanded",String(!opened));
-});
+}
 $("begin").onclick=start;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);
 function answer(v){answers[idx]=v;idx++;if(idx<questions.length)render();else finish()}
 $("back").onclick=()=>{if(idx>0){idx--;answers=answers.slice(0,idx);render()}};
