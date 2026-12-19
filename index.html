@@ -133,6 +133,11 @@ function yenNumber(price){
  const m=String(price||"").replace(/,/g,"").match(/(\d+)/);
  return m ? Number(m[1]) : null;
 }
+function priceLabel(price){
+ const value=yenNumber(price);
+ if(!value) return price || "機種・容量により異なります";
+ return value.toLocaleString("ja-JP")+"円〜";
+}
 function contractNotice(){
  const t=$("contractType").value;
  if(t==="change") return "機種変更：au買替特典の対象機種・条件を満たす場合、スマホトクするプログラム＋の特典利用料相当額が割引になる場合があります。";
@@ -158,7 +163,7 @@ list=list.map(m=>({...m,score:score(m)})).sort((a,b)=>b.score-a.score);
 if(list.every(m=>m.score===0))list=list.slice(0,3);
 $("selectedContractLabel").textContent=$("contractType").selectedOptions[0].textContent;
 function modelCard(m, label){
- const priceDetails=`<div class="price-details hidden"><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}</div>`;
+ const priceDetails=`<div class="price-details hidden"><div class="price">参考本体価格：${priceLabel(m.price)}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}</div>`;
  return `<article class="result-card"><div class="rank">${label}</div><div class="model">${m.name}</div><div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p><button type="button" class="secondary price-toggle" aria-expanded="false" onclick="togglePrice(this)">参考価格はコチラ</button>${priceDetails}</article>`;
 }
 $("ranking").innerHTML=list.slice(0,3).map((m,i)=>modelCard(m,`おすすめ候補 ${i+1}位`)).join("");
