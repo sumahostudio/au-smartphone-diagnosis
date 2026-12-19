@@ -68,7 +68,7 @@ footer{padding:0 0 25px;text-align:center;color:#777;font-size:12px;line-height:
 <main class="wrap">
 <section class="panel" id="start">
 <strong>診断を始める前に</strong>
-<p class="note">お客様の希望をYes／Noで確認し、候補機種と接客時の確認ポイントを表示します。診断結果は目安です。価格は参考表示です。契約種別・容量・店舗・キャンペーンにより異なります。分割額は概算とし、スマホトクするプログラム＋の機種別残価・月々の割賦金はauの最新見積で確認してください。</p>
+<p class="note">お客様の希望をYes／Noで確認し、候補機種と接客時の確認ポイントを表示します。Pixel 11・TORQUE G07・BASIO active3・iPhone 17・iPhone 18 Proなど、店頭で案内頻度の高い機種を候補に設定しています。価格は最小容量・割引前を基準にした参考表示です。契約種別・容量・店舗・キャンペーンにより異なります。分割額は概算とし、スマホトクするプログラム＋の機種別残価・月々の割賦金はauの最新見積で確認してください。</p>
 <div class="row" style="margin-top:12px"><label for="contractType"><b>契約種別</b></label><select id="contractType" class="select"><option value="change">機種変更</option><option value="mnp">他社から乗り換え（MNP）</option><option value="new">新規契約</option></select></div>
 <div class="row" style="margin-top:12px"><label for="condition"><b>候補に含める端末</b></label><select id="condition" class="select"><option value="new">au販売中の新品を中心に案内</option><option value="cert">認定中古品も候補に含める</option></select></div>
 <p class="note" style="margin-top:12px">契約種別を切り替えると、購入条件に関する注意書きも切り替わります。キャンペーン割引・端末ごとの残価は反映していません。</p>
@@ -82,7 +82,7 @@ footer{padding:0 0 25px;text-align:center;color:#777;font-size:12px;line-height:
 </section>
 <section class="panel hidden" id="results">
 <div class="step">診断結果</div><h2 class="result-title">おすすめ候補</h2>
-<p class="note">回答内容からの参考候補です。契約種別：<strong id="selectedContractLabel"></strong>。実際の提案前に、サイズ・予算・在庫・販売状況・auの最新見積を確認してください。</p>
+<p class="note">回答内容からの参考候補です。契約種別：<strong id="selectedContractLabel"></strong>。本体価格は最小容量・割引前を基準にした参考表示です。価格未確認の機種は「au最新見積で確認」と表示します。実際の提案前に、在庫・販売状況・auの最新見積を確認してください。</p>
 <div id="ranking"></div>
 <div class="row" style="margin-top:18px"><button class="primary" id="again">次のお客様を診断</button><button class="secondary" id="showall">候補一覧を表示</button></div>
 <div id="all" class="hidden"></div>
@@ -107,7 +107,7 @@ const models=[
 {name:"iPhone 17e",price:"132,800円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["価格を抑えたい","シンプル"],features:[1,0,0,0,0,0,2,0],pitch:"iPhoneを使いたいが、予算も重視したい方に。"},
 {name:"iPhone Air",price:"193,900円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["薄型・軽量"],features:[1,0,0,0,1,1,0,0],pitch:"薄さ・軽さや持ちやすさを重視する方に。"},
 {name:"iPhone Duo",price:"419,800円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["新しい形状"],features:[1,2,0,0,1,1,0,1],pitch:"新しい形状や使い方に関心がある方に。"},
-{name:"Google Pixel 11 シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,0,1],pitch:"写真やAI機能を重視するAndroid希望の方に。"},
+{name:"Google Pixel 11（256GB）",price:"156,800円〜",priceNote:"参考価格。auオンラインショップの販売価格・容量・契約条件を購入前に確認",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,0,1],pitch:"写真やAI機能を重視するAndroid希望の方に。"},
 {name:"Google Pixel 10 シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,1,1],pitch:"カメラや便利なAI機能を重視する方に。"},
 {name:"Google Pixel Fold シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["折りたたみ","大画面"],features:[0,2,0,0,1,1,0,2],pitch:"開いて大画面で使いたい方に。"},
 {name:"Samsung Galaxy Z Fold シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["折りたたみ","大画面","高性能"],features:[0,2,0,0,1,2,0,2],pitch:"マルチタスクや大画面を重視する方に。"},
@@ -115,9 +115,9 @@ const models=[
 {name:"Samsung Galaxy S シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["高性能","カメラ"],features:[0,0,0,0,2,2,0,1],pitch:"高性能・カメラ性能を重視する方に。"},
 {name:"AQUOS sense シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["電池持ち","日常使い"],features:[0,0,1,1,0,0,2,2],pitch:"普段使い・電池持ち・価格のバランスを重視する方に。"},
 {name:"arrows We シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["シンプル","耐久性"],features:[0,0,1,2,0,0,2,1],pitch:"基本機能を中心に、扱いやすさを重視する方に。"},
-{name:"BASIO シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["かんたん操作","シニア向け"],features:[0,0,2,1,0,0,1,1],pitch:"スマホ操作に不慣れで、分かりやすさを重視する方に。"},
+{name:"BASIO active3",price:"49,800円〜",priceNote:"参考価格。容量・契約条件・販売状況を購入前に確認",type:"Android",tags:["かんたん操作","シニア向け"],features:[0,0,2,1,0,0,1,1],pitch:"スマホ操作に不慣れで、分かりやすさを重視する方に。"},
 {name:"らくらくスマートフォン",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["かんたん操作","見やすい"],features:[0,0,2,1,0,0,1,1],pitch:"文字やメニューの見やすさ、簡単な操作を重視する方に。"},
-{name:"TORQUE シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["高耐久","アウトドア"],features:[0,0,0,2,0,1,0,1],pitch:"屋外作業やアウトドアなど、耐久性を重視する方に。"},
+{name:"TORQUE G07（128GB）",price:"au最新見積で確認",priceNote:"au公式ページで価格表示を確認できないため、金額は未掲載",type:"Android",tags:["高耐久","アウトドア"],features:[0,0,0,2,0,1,0,1],pitch:"屋外作業やアウトドアなど、耐久性を重視する方に。"},
 {name:"OPPO Reno A シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["コストバランス","日常使い"],features:[0,0,0,0,1,1,2,1],pitch:"価格と日常使いの性能のバランスを求める方に。"}
 ];
 const certified=[{name:"au Certified iPhone 15／15 Pro",price:"在庫・状態により異なります",priceNote:"認定中古品の販売価格を店頭・au公式で確認",type:"認定中古品",tags:["認定中古品","iPhone"],features:[1,0,0,0,1,1,2,1],pitch:"認定中古品も含めて予算を抑えたい方に。"},
@@ -157,10 +157,23 @@ if(!answers[0])list=list.filter(m=>m.type!=="iPhone"&&m.type!=="認定中古品"
 list=list.map(m=>({...m,score:score(m)})).sort((a,b)=>b.score-a.score);
 if(list.every(m=>m.score===0))list=list.slice(0,3);
 $("selectedContractLabel").textContent=$("contractType").selectedOptions[0].textContent;
-$("ranking").innerHTML=list.slice(0,3).map((m,i)=>`<article class="result-card"><div class="rank">おすすめ候補 ${i+1}位</div><div class="model">${m.name}</div><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}<div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p></article>`).join("");
-$("all").innerHTML="<h3>その他の候補</h3>"+list.slice(3).map(m=>`<div class="result-card"><b>${m.name}</b><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}<p class="why">${m.pitch}</p></div>`).join("");
+function modelCard(m, label){
+ const priceDetails=`<div class="price-details hidden"><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}</div>`;
+ return `<article class="result-card"><div class="rank">${label}</div><div class="model">${m.name}</div><div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p><button type="button" class="secondary price-toggle" aria-expanded="false">参考価格はコチラ</button>${priceDetails}</article>`;
+}
+$("ranking").innerHTML=list.slice(0,3).map((m,i)=>modelCard(m,`おすすめ候補 ${i+1}位`)).join("");
+$("all").innerHTML="<h3>その他の候補</h3>"+list.slice(3).map(m=>modelCard(m,"候補機種")).join("");
 $("all").classList.add("hidden");$("showall").textContent="候補一覧を表示";show("results");
 }
+document.addEventListener("click",e=>{
+ const btn=e.target.closest(".price-toggle");
+ if(!btn)return;
+ const details=btn.nextElementSibling;
+ const opened=!details.classList.contains("hidden");
+ details.classList.toggle("hidden",opened);
+ btn.textContent=opened?"参考価格はコチラ":"参考価格を閉じる";
+ btn.setAttribute("aria-expanded",String(!opened));
+});
 $("begin").onclick=start;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);
 function answer(v){answers[idx]=v;idx++;if(idx<questions.length)render();else finish()}
 $("back").onclick=()=>{if(idx>0){idx--;answers=answers.slice(0,idx);render()}};
