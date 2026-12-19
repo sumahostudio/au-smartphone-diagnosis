@@ -47,7 +47,7 @@ button{font:inherit}
 .price{font-size:17px;font-weight:850;color:var(--au-orange-dark);margin:8px 0 4px}
 .price-note{font-size:11px;color:#666;line-height:1.55}
 .payment-box{background:#fafafa;border:1px solid #e4e4e4;border-radius:10px;padding:12px 13px;margin-top:11px;font-size:13px;line-height:1.7}
-.payment-box strong{color:#333}.payment-title{font-weight:850;margin-bottom:6px;color:var(--au-orange-dark)}
+.payment-box strong{color:#333}.payment-title{font-weight:850;margin-bottom:8px;color:var(--au-orange-dark)}.payment-amount{font-size:22px;font-weight:900;color:var(--au-orange-dark);margin:3px 0 2px}.payment-method{padding:10px 0;border-top:1px solid #e5e5e5}
 .hidden{display:none!important}
 footer{padding:0 0 25px;text-align:center;color:#777;font-size:12px;line-height:1.6}
 @media(max-width:560px){
@@ -146,11 +146,12 @@ function contractNotice(){
 }
 function paymentHtml(m){
  const price=yenNumber(m.price);
- const fortyEight=price ? Math.ceil(price/48).toLocaleString("ja-JP")+"円／月（概算）" : "本体価格確認後に計算";
+ const fortyEight=price ? Math.ceil(price/48).toLocaleString("ja-JP")+"円／月（概算）" : "本体価格が確認でき次第、計算できます";
+ const formula=price ? `${price.toLocaleString("ja-JP")}円 ÷ 48回` : "参考本体価格 ÷ 48回";
  return `<div class="payment-box">
- <div class="payment-title">分割支払いの参考比較</div>
- <div><strong>スマホトクするプログラム＋（返却利用）</strong><br>24回払いのうち、23回分の月々の割賦金＋最終回の残価を設定。13～25カ月目の返却で最終回支払分が不要になる仕組みです。<br><span class="price-note">月々の金額・最終回残価・特典利用料は機種／購入日／契約条件ごとにau見積で確認してください。返却時に特典利用料（最大22,000円）等がかかる場合があります。</span></div>
- <div style="margin-top:9px"><strong>48回払い（4年間）</strong><br>${fortyEight}<br><span class="price-note">本体価格を48等分した単純計算です。実際の賦払金・初回金額・割引・手数料等とは異なる場合があります。</span></div>
+ <div class="payment-title">分割支払いの目安</div>
+ <div class="payment-method"><strong>4年分割（48回払い）</strong><div class="payment-amount">${fortyEight}</div><span class="price-note">計算：${formula}。最小容量・割引前の参考本体価格を48等分した概算です。</span></div>
+ <div class="payment-method" style="margin-top:12px"><strong>スマホトクするプログラム＋（返却利用）</strong><br>24回払いのうち、23回分の月々の割賦金＋最終回の残価を設定。13～25カ月目の返却で最終回支払分が不要になる仕組みです。<br><span class="price-note">月々の金額・最終回残価・特典利用料は機種／購入日／契約条件ごとにau見積で確認してください。返却時に特典利用料等がかかる場合があります。</span></div>
  <div class="price-note" style="margin-top:8px">${contractNotice()}</div>
  </div>`;
 }
