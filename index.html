@@ -17,7 +17,10 @@ main{padding:22px 0 40px}.panel{background:#fff;border:1px solid var(--line);bor
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{border:1px solid var(--line);border-radius:12px;background:#fff;padding:17px;font-size:17px;font-weight:750;color:var(--navy);cursor:pointer}.choice:hover{border-color:var(--blue);background:var(--pale)}
 .note{font-size:13px;color:var(--muted);line-height:1.65}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.select{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;font-size:15px}
 button{font:inherit}.secondary{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:650}.primary{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px 18px;cursor:pointer;font-weight:750}
-.result-title{font-size:23px;font-weight:800;margin:0 0 6px}.result-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px}.rank{font-size:12px;color:var(--blue);font-weight:800}.model{font-size:19px;font-weight:800;margin:4px 0}.tag{display:inline-block;background:var(--pale);color:#285d7d;border-radius:30px;padding:4px 9px;font-size:12px;margin:3px 4px 3px 0}.why{font-size:14px;line-height:1.6;color:#45586a}.hidden{display:none!important}
+.result-title{font-size:23px;font-weight:800;margin:0 0 6px}.result-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px}.rank{font-size:12px;color:var(--blue);font-weight:800}.model{font-size:19px;font-weight:800;margin:4px 0}.tag{display:inline-block;background:var(--pale);color:#285d7d;border-radius:30px;padding:4px 9px;font-size:12px;margin:3px 4px 3px 0}.why{font-size:14px;line-height:1.6;color:#45586a}.price{font-size:17px;font-weight:800;color:#173b59;margin:8px 0 4px}.price-note{font-size:11px;color:#647587;line-height:1.5}
+.payment-box{background:#f5f8fb;border:1px solid #d9e3eb;border-radius:10px;padding:11px 12px;margin-top:10px;font-size:13px;line-height:1.6}
+.payment-box strong{color:#173b59}.payment-title{font-weight:800;margin-bottom:5px}
+.hidden{display:none!important}
 footer{padding:0 0 25px;text-align:center;color:#748392;font-size:12px}
 @media(max-width:560px){.panel{padding:17px}.answers{grid-template-columns:1fr 1fr}.choice{padding:15px 8px}}
 </style>
@@ -31,8 +34,10 @@ footer{padding:0 0 25px;text-align:center;color:#748392;font-size:12px}
 <main class="wrap">
 <section class="panel" id="start">
 <strong>診断を始める前に</strong>
-<p class="note">お客様の希望をYes／Noで確認し、候補機種と接客時の確認ポイントを表示します。診断結果は目安です。販売状況・在庫・価格・キャンペーンは必ずau公式情報で確認してください。</p>
-<div class="row"><label for="condition"><b>候補に含める端末</b></label><select id="condition" class="select"><option value="new">au販売中の新品を中心に案内</option><option value="cert">認定中古品も候補に含める</option></select></div>
+<p class="note">お客様の希望をYes／Noで確認し、候補機種と接客時の確認ポイントを表示します。診断結果は目安です。価格は参考表示です。契約種別・容量・店舗・キャンペーンにより異なります。分割額は概算とし、スマホトクするプログラム＋の機種別残価・月々の割賦金はauの最新見積で確認してください。</p>
+<div class="row" style="margin-top:12px"><label for="contractType"><b>契約種別</b></label><select id="contractType" class="select"><option value="change">機種変更</option><option value="mnp">他社から乗り換え（MNP）</option><option value="new">新規契約</option></select></div>
+<div class="row" style="margin-top:12px"><label for="condition"><b>候補に含める端末</b></label><select id="condition" class="select"><option value="new">au販売中の新品を中心に案内</option><option value="cert">認定中古品も候補に含める</option></select></div>
+<p class="note" style="margin-top:12px">契約種別を切り替えると、購入条件に関する注意書きも切り替わります。キャンペーン割引・端末ごとの残価は反映していません。</p>
 <div style="margin-top:18px"><button class="primary" id="begin">診断スタート</button></div>
 </section>
 <section class="panel hidden" id="quiz">
@@ -43,13 +48,13 @@ footer{padding:0 0 25px;text-align:center;color:#748392;font-size:12px}
 </section>
 <section class="panel hidden" id="results">
 <div class="step">診断結果</div><h2 class="result-title">おすすめ候補</h2>
-<p class="note">回答内容からの参考候補です。実際の提案前に、サイズ・予算・在庫・販売状況を確認してください。</p>
+<p class="note">回答内容からの参考候補です。契約種別：<strong id="selectedContractLabel"></strong>。実際の提案前に、サイズ・予算・在庫・販売状況・auの最新見積を確認してください。</p>
 <div id="ranking"></div>
 <div class="row" style="margin-top:18px"><button class="primary" id="again">次のお客様を診断</button><button class="secondary" id="showall">候補一覧を表示</button></div>
 <div id="all" class="hidden"></div>
 </section>
 </main>
-<footer class="wrap">本ツールは接客補助用です。機種の販売状況・価格・仕様を保証するものではありません。</footer>
+<footer class="wrap">本ツールは接客補助用です。機種の販売状況・価格・分割額・キャンペーン適用を保証するものではありません。最終的な金額はauの最新見積・販売条件で確認してください。</footer>
 <script>
 const questions=[
 "iPhoneを希望されていますか？",
@@ -62,41 +67,64 @@ const questions=[
 "電池持ちや大きめの画面を重視しますか？"
 ];
 const models=[
-{name:"iPhone 18 Pro Max",type:"iPhone",tags:["高性能","大画面","カメラ重視"],features:[1,0,0,0,2,2,0,2],pitch:"大画面・カメラ・処理性能を重視する方に。"},
-{name:"iPhone 18 Pro",type:"iPhone",tags:["高性能","カメラ重視"],features:[1,0,0,0,2,2,0,1],pitch:"高い処理性能とカメラ性能を求める方に。"},
-{name:"iPhone 17",type:"iPhone",tags:["標準モデル","バランス"],features:[1,0,0,0,1,1,0,1],pitch:"性能・使いやすさのバランスを重視する方に。"},
-{name:"iPhone 17e",type:"iPhone",tags:["価格を抑えたい","シンプル"],features:[1,0,0,0,0,0,2,0],pitch:"iPhoneを使いたいが、予算も重視したい方に。"},
-{name:"iPhone Air",type:"iPhone",tags:["薄型・軽量"],features:[1,0,0,0,1,1,0,0],pitch:"薄さ・軽さや持ちやすさを重視する方に。"},
-{name:"iPhone Duo",type:"iPhone",tags:["新しい形状"],features:[1,2,0,0,1,1,0,1],pitch:"新しい形状や使い方に関心がある方に。"},
-{name:"Google Pixel 11 シリーズ",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,0,1],pitch:"写真やAI機能を重視するAndroid希望の方に。"},
-{name:"Google Pixel 10 シリーズ",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,1,1],pitch:"カメラや便利なAI機能を重視する方に。"},
-{name:"Google Pixel Fold シリーズ",type:"Android",tags:["折りたたみ","大画面"],features:[0,2,0,0,1,1,0,2],pitch:"開いて大画面で使いたい方に。"},
-{name:"Samsung Galaxy Z Fold シリーズ",type:"Android",tags:["折りたたみ","大画面","高性能"],features:[0,2,0,0,1,2,0,2],pitch:"マルチタスクや大画面を重視する方に。"},
-{name:"Samsung Galaxy Z Flip シリーズ",type:"Android",tags:["折りたたみ","コンパクト"],features:[0,2,0,0,1,1,0,0],pitch:"コンパクトに持ち運べる折りたたみ型を希望する方に。"},
-{name:"Samsung Galaxy S シリーズ",type:"Android",tags:["高性能","カメラ"],features:[0,0,0,0,2,2,0,1],pitch:"高性能・カメラ性能を重視する方に。"},
-{name:"AQUOS sense シリーズ",type:"Android",tags:["電池持ち","日常使い"],features:[0,0,1,1,0,0,2,2],pitch:"普段使い・電池持ち・価格のバランスを重視する方に。"},
-{name:"arrows We シリーズ",type:"Android",tags:["シンプル","耐久性"],features:[0,0,1,2,0,0,2,1],pitch:"基本機能を中心に、扱いやすさを重視する方に。"},
-{name:"BASIO シリーズ",type:"Android",tags:["かんたん操作","シニア向け"],features:[0,0,2,1,0,0,1,1],pitch:"スマホ操作に不慣れで、分かりやすさを重視する方に。"},
-{name:"らくらくスマートフォン",type:"Android",tags:["かんたん操作","見やすい"],features:[0,0,2,1,0,0,1,1],pitch:"文字やメニューの見やすさ、簡単な操作を重視する方に。"},
-{name:"TORQUE シリーズ",type:"Android",tags:["高耐久","アウトドア"],features:[0,0,0,2,0,1,0,1],pitch:"屋外作業やアウトドアなど、耐久性を重視する方に。"},
-{name:"OPPO Reno A シリーズ",type:"Android",tags:["コストバランス","日常使い"],features:[0,0,0,0,1,1,2,1],pitch:"価格と日常使いの性能のバランスを求める方に。"}
+{name:"iPhone 18 Pro Max",price:"295,900円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["高性能","大画面","カメラ重視"],features:[1,0,0,0,2,2,0,2],pitch:"大画面・カメラ・処理性能を重視する方に。"},
+{name:"iPhone 18 Pro",price:"268,800円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["高性能","カメラ重視"],features:[1,0,0,0,2,2,0,1],pitch:"高い処理性能とカメラ性能を求める方に。"},
+{name:"iPhone 17",price:"170,800円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["標準モデル","バランス"],features:[1,0,0,0,1,1,0,1],pitch:"性能・使いやすさのバランスを重視する方に。"},
+{name:"iPhone 17e",price:"132,800円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["価格を抑えたい","シンプル"],features:[1,0,0,0,0,0,2,0],pitch:"iPhoneを使いたいが、予算も重視したい方に。"},
+{name:"iPhone Air",price:"193,900円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["薄型・軽量"],features:[1,0,0,0,1,1,0,0],pitch:"薄さ・軽さや持ちやすさを重視する方に。"},
+{name:"iPhone Duo",price:"419,800円〜",priceNote:"au公式掲載の税込価格（容量により異なる）",type:"iPhone",tags:["新しい形状"],features:[1,2,0,0,1,1,0,1],pitch:"新しい形状や使い方に関心がある方に。"},
+{name:"Google Pixel 11 シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,0,1],pitch:"写真やAI機能を重視するAndroid希望の方に。"},
+{name:"Google Pixel 10 シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["AI機能","カメラ"],features:[0,0,0,0,2,1,1,1],pitch:"カメラや便利なAI機能を重視する方に。"},
+{name:"Google Pixel Fold シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["折りたたみ","大画面"],features:[0,2,0,0,1,1,0,2],pitch:"開いて大画面で使いたい方に。"},
+{name:"Samsung Galaxy Z Fold シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["折りたたみ","大画面","高性能"],features:[0,2,0,0,1,2,0,2],pitch:"マルチタスクや大画面を重視する方に。"},
+{name:"Samsung Galaxy Z Flip シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["折りたたみ","コンパクト"],features:[0,2,0,0,1,1,0,0],pitch:"コンパクトに持ち運べる折りたたみ型を希望する方に。"},
+{name:"Samsung Galaxy S シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["高性能","カメラ"],features:[0,0,0,0,2,2,0,1],pitch:"高性能・カメラ性能を重視する方に。"},
+{name:"AQUOS sense シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["電池持ち","日常使い"],features:[0,0,1,1,0,0,2,2],pitch:"普段使い・電池持ち・価格のバランスを重視する方に。"},
+{name:"arrows We シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["シンプル","耐久性"],features:[0,0,1,2,0,0,2,1],pitch:"基本機能を中心に、扱いやすさを重視する方に。"},
+{name:"BASIO シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["かんたん操作","シニア向け"],features:[0,0,2,1,0,0,1,1],pitch:"スマホ操作に不慣れで、分かりやすさを重視する方に。"},
+{name:"らくらくスマートフォン",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["かんたん操作","見やすい"],features:[0,0,2,1,0,0,1,1],pitch:"文字やメニューの見やすさ、簡単な操作を重視する方に。"},
+{name:"TORQUE シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["高耐久","アウトドア"],features:[0,0,0,2,0,1,0,1],pitch:"屋外作業やアウトドアなど、耐久性を重視する方に。"},
+{name:"OPPO Reno A シリーズ",price:"機種・容量により異なります",priceNote:"au Online Shopで最新価格を確認",type:"Android",tags:["コストバランス","日常使い"],features:[0,0,0,0,1,1,2,1],pitch:"価格と日常使いの性能のバランスを求める方に。"}
 ];
-const certified=[{name:"au Certified iPhone 15／15 Pro",type:"認定中古品",tags:["認定中古品","iPhone"],features:[1,0,0,0,1,1,2,1],pitch:"認定中古品も含めて予算を抑えたい方に。"},
-{name:"au Certified iPhone 14／14 Pro",type:"認定中古品",tags:["認定中古品","iPhone"],features:[1,0,0,0,1,1,2,1],pitch:"価格を優先しつつiPhoneを選びたい方に。"}];
+const certified=[{name:"au Certified iPhone 15／15 Pro",price:"在庫・状態により異なります",priceNote:"認定中古品の販売価格を店頭・au公式で確認",type:"認定中古品",tags:["認定中古品","iPhone"],features:[1,0,0,0,1,1,2,1],pitch:"認定中古品も含めて予算を抑えたい方に。"},
+{name:"au Certified iPhone 14／14 Pro",price:"在庫・状態により異なります",priceNote:"認定中古品の販売価格を店頭・au公式で確認",type:"認定中古品",tags:["認定中古品","iPhone"],features:[1,0,0,0,1,1,2,1],pitch:"価格を優先しつつiPhoneを選びたい方に。"}];
 let answers=[],idx=0;
 const $=id=>document.getElementById(id);
 function show(id){["start","quiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function render(){ $("step").textContent=`質問 ${idx+1} / ${questions.length}`;$("question").textContent=questions[idx];$("bar").style.width=`${idx/questions.length*100}%`;$("back").disabled=idx===0;}
 function start(){answers=[];idx=0;show("quiz");render()}
 function score(m){return m.features.reduce((s,v,i)=>s+(answers[i]?v:0),0)}
+
+function yenNumber(price){
+ const m=String(price||"").replace(/,/g,"").match(/(\d+)/);
+ return m ? Number(m[1]) : null;
+}
+function contractNotice(){
+ const t=$("contractType").value;
+ if(t==="change") return "機種変更：au買替特典の対象機種・条件を満たす場合、スマホトクするプログラム＋の特典利用料相当額が割引になる場合があります。";
+ if(t==="mnp") return "他社から乗り換え（MNP）：au買替特典は対象外です。MNP向け端末割引・キャンペーンは別途確認してください。";
+ return "新規契約：au買替特典は対象外です。新規契約向け端末割引・キャンペーンは別途確認してください。";
+}
+function paymentHtml(m){
+ const price=yenNumber(m.price);
+ const fortyEight=price ? Math.ceil(price/48).toLocaleString("ja-JP")+"円／月（概算）" : "本体価格確認後に計算";
+ return `<div class="payment-box">
+ <div class="payment-title">分割支払いの参考比較</div>
+ <div><strong>スマホトクするプログラム＋（返却利用）</strong><br>24回払いのうち、23回分の月々の割賦金＋最終回の残価を設定。13～25カ月目の返却で最終回支払分が不要になる仕組みです。<br><span class="price-note">月々の金額・最終回残価・特典利用料は機種／購入日／契約条件ごとにau見積で確認してください。返却時に特典利用料（最大22,000円）等がかかる場合があります。</span></div>
+ <div style="margin-top:9px"><strong>48回払い（4年間）</strong><br>${fortyEight}<br><span class="price-note">本体価格を48等分した単純計算です。実際の賦払金・初回金額・割引・手数料等とは異なる場合があります。</span></div>
+ <div class="price-note" style="margin-top:8px">${contractNotice()}</div>
+ </div>`;
+}
+
 function finish(){
 let list=[...models];if($("condition").value==="cert")list=list.concat(certified);
 if(answers[0])list=list.filter(m=>m.type==="iPhone"||m.type==="認定中古品");
 if(!answers[0])list=list.filter(m=>m.type!=="iPhone"&&m.type!=="認定中古品");
 list=list.map(m=>({...m,score:score(m)})).sort((a,b)=>b.score-a.score);
 if(list.every(m=>m.score===0))list=list.slice(0,3);
-$("ranking").innerHTML=list.slice(0,3).map((m,i)=>`<article class="result-card"><div class="rank">おすすめ候補 ${i+1}位</div><div class="model">${m.name}</div><div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p></article>`).join("");
-$("all").innerHTML="<h3>その他の候補</h3>"+list.slice(3).map(m=>`<div class="result-card"><b>${m.name}</b><p class="why">${m.pitch}</p></div>`).join("");
+$("selectedContractLabel").textContent=$("contractType").selectedOptions[0].textContent;
+$("ranking").innerHTML=list.slice(0,3).map((m,i)=>`<article class="result-card"><div class="rank">おすすめ候補 ${i+1}位</div><div class="model">${m.name}</div><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}<div>${m.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p class="why">${m.pitch}</p></article>`).join("");
+$("all").innerHTML="<h3>その他の候補</h3>"+list.slice(3).map(m=>`<div class="result-card"><b>${m.name}</b><div class="price">参考本体価格：${m.price||"機種・容量により異なります"}</div><div class="price-note">${m.priceNote||"価格は販売状況・容量・購入条件により異なります。"}</div>${paymentHtml(m)}<p class="why">${m.pitch}</p></div>`).join("");
 $("all").classList.add("hidden");$("showall").textContent="候補一覧を表示";show("results");
 }
 $("begin").onclick=start;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);
